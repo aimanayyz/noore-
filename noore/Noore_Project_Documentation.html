@@ -1,0 +1,381 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Nooré - Project Technical Documentation</title>
+<style>
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    color: #2D2D2D;
+    line-height: 1.6;
+    margin: 40px;
+  }
+  h1 {
+    color: #722F37;
+    font-size: 28pt;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 8px;
+    margin-top: 0;
+  }
+  h2 {
+    color: #722F37;
+    font-size: 18pt;
+    border-bottom: 1px solid #E0E0E0;
+    padding-bottom: 4px;
+    margin-top: 24px;
+  }
+  h3 {
+    color: #555555;
+    font-size: 14pt;
+    margin-top: 18px;
+  }
+  .subtitle {
+    font-size: 14pt;
+    color: #D4AF37;
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .slogan {
+    font-size: 11pt;
+    letter-spacing: 2px;
+    color: #722F37;
+    font-weight: bold;
+    margin-bottom: 30px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+  }
+  th {
+    background-color: #722F37;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 10px;
+    font-size: 11pt;
+  }
+  td {
+    border: 1px solid #DDDDDD;
+    padding: 8px 10px;
+    font-size: 10.5pt;
+  }
+  tr:nth-child(even) {
+    background-color: #F9F6F0;
+  }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background-color: #F4F4F4;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+  pre {
+    padding: 12px;
+    overflow-x: auto;
+    border-left: 4px solid #722F37;
+  }
+  .badge {
+    background-color: #FDF6E2;
+    border: 1px solid #D4AF37;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+  ul, ol {
+    margin-left: 20px;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Nooré - Project Technical Documentation</h1>
+<div class="subtitle">Find the light that feels like home. A more meaningful way to meet.</div>
+<div class="slogan">MODERN MATCHMAKING • MEANINGFUL CONNECTION</div>
+
+<div class="badge">
+  <strong>Technical Overview:</strong> Cross-Platform Mobile Application built with <strong>Flutter (Dart)</strong>, powered by <strong>Supabase (PostgreSQL, Auth, Realtime Streams, Storage)</strong> and an integrated <strong>WebRTC Audio/Video Engine</strong> with TURNS firewall relay fallback.
+</div>
+
+<h2>1. Introduction</h2>
+<p><strong>Nooré</strong> is a modern, values-first cross-platform mobile application engineered for individuals seeking a serious, marriage-oriented life partner. Moving away from the superficial, endless swiping paradigm typical of modern dating apps, <strong>Nooré</strong> provides users with a curated daily selection of five high-compatibility matches derived from shared core values, lifestyle expectations, and hard deal-breakers.</p>
+<p>Once a mutual interest is established, matches embark on a structured, five-stage journey—from initial introduction to guided Q&amp;A, video calls, controlled family integration, and a final mutual decision. The platform ensures privacy, user dignity, and cultural alignment throughout the process.</p>
+
+<h2>2. Problem Statement</h2>
+<p>Modern swipe-based matchmaking platforms suffer from systemic design flaws that undermine serious relationship building:</p>
+<ul>
+  <li><strong>Swipe Fatigue &amp; Superficial Judgments:</strong> Infinite card stacks force split-second decisions based almost exclusively on photos, fostering disposable interactions.</li>
+  <li><strong>Ghosting &amp; Lack of Structure:</strong> Unstructured open-ended chats frequently result in abrupt drop-offs and conversational burnout.</li>
+  <li><strong>Misaligned Values:</strong> Most platforms match on proximity and superficial interests rather than non-negotiable core values, family expectations, and long-term life vision.</li>
+  <li><strong>Exclusion of Family:</strong> In many cultures, family involvement is essential for long-term compatibility. Existing apps fail to provide a safe, respectful, and user-controlled mechanism for family participation.</li>
+  <li><strong>Privacy Vulnerabilities:</strong> Unrestricted profile and photo visibility exposes users to unauthorized distribution and harassment.</li>
+</ul>
+
+<h2>3. Objectives &amp; Core Principles</h2>
+<ul>
+  <li><strong>Values-Driven Compatibility:</strong> Calculate match scores based on a 10-question core values quiz, demographic fit, and non-negotiable deal-breakers.</li>
+  <li><strong>Intentional Browsing (Daily 5):</strong> Cap daily profile discovery to 5 curated matches per day to eliminate infinite scrolling and encourage deep evaluation.</li>
+  <li><strong>Guided Staged Progression:</strong> Transition matches through 5 structured stages: <em>Intro</em>, <em>Q&amp;A Round</em>, <em>Video Call</em>, <em>Family Introduction</em>, and <em>Decision</em>.</li>
+  <li><strong>Privacy-First Design:</strong> Enforce photo blur privacy until mutual interest is established, with full user control over family sharing.</li>
+  <li><strong>Controlled Family Link:</strong> Enable users to invite a parent or guardian via a secure 8-character code, granting selective view-only permissions and a private feedback channel.</li>
+  <li><strong>Real-Time P2P Video Communication:</strong> Integrated 1-on-1 WebRTC video calling with TURN/STUN fallback mechanisms for strict Wi-Fi and mobile networks.</li>
+</ul>
+
+<h2>4. Proposed Solution &amp; Comparison</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Typical Swipe Apps</th>
+      <th>Nooré</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Discovery Model</strong></td>
+      <td>Unlimited swiping</td>
+      <td><strong>Curated Daily 5</strong> profiles per day</td>
+    </tr>
+    <tr>
+      <td><strong>Matching Foundation</strong></td>
+      <td>Photos &amp; distance radius</td>
+      <td><strong>10-Q Values Quiz</strong>, preferences &amp; 3 hard deal-breakers</td>
+    </tr>
+    <tr>
+      <td><strong>Post-Match Workflow</strong></td>
+      <td>Open-ended text chat only</td>
+      <td><strong>5-Stage Guided Journey</strong> (Intro ➔ Q&amp;A ➔ Video ➔ Family ➔ Decision)</td>
+    </tr>
+    <tr>
+      <td><strong>Family Integration</strong></td>
+      <td>None or optional</td>
+      <td><strong>Built-in Family Link</strong> (8-char invite code, granular privacy control)</td>
+    </tr>
+    <tr>
+      <td><strong>Photo Privacy</strong></td>
+      <td>Publicly visible to all</td>
+      <td><strong>Blurred avatar</strong> until mutual interest</td>
+    </tr>
+    <tr>
+      <td><strong>Video Calls</strong></td>
+      <td>3rd party apps / external links</td>
+      <td><strong>Integrated WebRTC engine</strong> with STUN/TURNS relay fallback</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. Technology Stack</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>Technology</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Frontend Framework</strong></td>
+      <td>Flutter (Dart)</td>
+      <td>Cross-platform mobile framework (Android &amp; iOS)</td>
+    </tr>
+    <tr>
+      <td><strong>State &amp; Navigation</strong></td>
+      <td>StatefulWidgets / Custom Streams</td>
+      <td>Declarative reactive UI with custom route transitions</td>
+    </tr>
+    <tr>
+      <td><strong>Backend &amp; Auth</strong></td>
+      <td>Supabase Auth</td>
+      <td>Secure email/password authentication and JWT session storage</td>
+    </tr>
+    <tr>
+      <td><strong>Database</strong></td>
+      <td>Supabase PostgreSQL</td>
+      <td>Relational database with Row Level Security (RLS) &amp; RPC functions</td>
+    </tr>
+    <tr>
+      <td><strong>Realtime Signaling</strong></td>
+      <td>Supabase Realtime</td>
+      <td>WebSockets for live chat streaming and WebRTC call signaling</td>
+    </tr>
+    <tr>
+      <td><strong>Media Storage</strong></td>
+      <td>Supabase Storage</td>
+      <td>Encrypted bucket for avatar photos with signed temporal URLs</td>
+    </tr>
+    <tr>
+      <td><strong>Video Communication</strong></td>
+      <td>flutter_webrtc</td>
+      <td>Direct P2P WebRTC engine with STUN/TURNS relay fallback</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Project Directory &amp; File Structure</h2>
+<pre>
+milan/
+├── android/                        # Android native configuration &amp; manifests
+├── assets/                         # Static image assets &amp; emblems
+├── lib/
+│   ├── config/
+│   │   └── call_config.dart        # STUN &amp; TURNS server definitions
+│   ├── data/
+│   │   ├── journey_data.dart       # Stage definitions &amp; readiness options
+│   │   ├── qa_data.dart            # 3-round guided Q&amp;A question registry
+│   │   └── quiz_topics.dart        # 10 values quiz question topics &amp; choices
+│   ├── screens/
+│   │   ├── call_room_screen.dart   # WebRTC live video call screen &amp; signaling
+│   │   ├── call_schedule_screen.dart # Call slot proposal, picking &amp; status card
+│   │   ├── chat_tab.dart           # Active matches conversations list
+│   │   ├── family_screen.dart      # Dual-view: My Family + Guardian Workspace
+│   │   ├── home_screen.dart        # Main app shell &amp; bottom navigation bar
+│   │   ├── journal_screen.dart     # Private decision thought journal
+│   │   ├── journey_view.dart       # Interactive 5-stage timeline &amp; readiness sealer
+│   │   ├── login_screen.dart       # Login &amp; password recovery flow
+│   │   ├── match_space_screen.dart # 3-tab match container (Journey, Q&amp;A, Chat)
+│   │   ├── matches_tab.dart        # Daily 5 cards stack, received interest &amp; matches
+│   │   ├── notifications_screen.dart # Activity notification feed
+│   │   ├── preferences_screen.dart # Age slider, city pref, 3 deal-breakers picker
+│   │   ├── privacy_screen.dart     # Visibility controls, pause mode &amp; blocked users
+│   │   ├── profile_photo_screen.dart # Avatar image picker, upload &amp; preview
+│   │   ├── profile_setup_screen.dart # Full profile creation &amp; editor form
+│   │   ├── profile_tab.dart        # User account management hub
+│   │   ├── signup_screen.dart      # Account registration &amp; strength meter
+│   │   ├── values_quiz_screen.dart # Interactive 10-question values quiz
+│   │   └── welcome_screen.dart     # App onboarding &amp; animated slogan ticker
+│   ├── services/
+│   │   ├── auth_service.dart       # Supabase Auth wrapper
+│   │   ├── call_service.dart       # Call scheduling RPC handler
+│   │   ├── family_service.dart     # Guardian invite, redeem &amp; feedback RPCs
+│   │   ├── journal_service.dart    # Private decision journal persistence
+│   │   ├── journey_service.dart    # Journey stage state &amp; readiness sealer
+│   │   ├── match_service.dart      # Daily 5, interests &amp; mutual matches RPCs
+│   │   ├── notif_service.dart      # Realtime notification streams
+│   │   ├── preferences_service.dart # User match preferences &amp; deal-breakers
+│   │   ├── profile_service.dart    # Profile CRUD &amp; avatar storage engine
+│   │   ├── quiz_service.dart       # Values quiz answer persistence
+│   │   ├── safety_service.dart     # Privacy toggles, user blocking &amp; reporting
+│   │   └── space_service.dart      # Guided Q&amp;A &amp; real-time chat stream
+│   ├── theme/
+│   │   └── app_theme.dart          # Colors (Burgundy, Gold, Ivory), typography &amp; styles
+│   ├── widgets/
+│   │   ├── ambient_background.dart # Layered radial mesh gradient overlay
+│   │   ├── auth_shell.dart         # Reusable authentication header &amp; layout
+│   │   ├── match_avatar.dart       # Privacy-aware blurred avatar renderer
+│   │   ├── motion.dart             # Custom entrance animations &amp; route transitions
+│   │   ├── notif_bell.dart         # Animated notification bell icon
+│   │   ├── rings_emblem.dart       # Custom painter for golden rings logo
+│   │   ├── rishta_button.dart      # Custom button with loading spinner
+│   │   ├── rishta_field.dart       # Custom styled text input field
+│   │   ├── safety_sheet.dart       # Report &amp; block modal sheet
+│   │   ├── segments.dart           # Segmented tab controller
+│   │   ├── shimmer.dart            # Shimmer loading skeleton
+│   │   └── snack.dart              # Custom toast/snackbar notification overlay
+│   └── main.dart                   # Application entry point &amp; Supabase initialization
+└── pubspec.yaml                    # Project dependencies &amp; assets manifest
+</pre>
+
+<h2>7. Database Schema Reference</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Table Name</th>
+      <th>Key Columns</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>profiles</strong></td>
+      <td>id, full_name, age, gender, city, education, profession, bio, photo_url</td>
+      <td>User profile metadata</td>
+    </tr>
+    <tr>
+      <td><strong>quiz_answers</strong></td>
+      <td>user_id, question_id, answer (0..3)</td>
+      <td>10-question values quiz responses</td>
+    </tr>
+    <tr>
+      <td><strong>preferences</strong></td>
+      <td>user_id, age_min, age_max, location_pref, min_education, deal_breakers</td>
+      <td>User matching preferences &amp; 3 non-negotiables</td>
+    </tr>
+    <tr>
+      <td><strong>matches</strong></td>
+      <td>id, user_a, user_b, stage (1..5), status</td>
+      <td>Mutual matches and current journey stage</td>
+    </tr>
+    <tr>
+      <td><strong>journey_readiness</strong></td>
+      <td>match_id, user_id, stage, choice, hint</td>
+      <td>Readiness sealing per stage</td>
+    </tr>
+    <tr>
+      <td><strong>messages</strong></td>
+      <td>id, match_id, sender_id, body, kind, created_at</td>
+      <td>Real-time chat messages</td>
+    </tr>
+    <tr>
+      <td><strong>calls</strong></td>
+      <td>id, match_id, proposer_id, status, slots, start_at, note</td>
+      <td>Video call scheduling and slot confirmation</td>
+    </tr>
+    <tr>
+      <td><strong>family_links</strong></td>
+      <td>id, user_id, relation, status, code, guardian_id</td>
+      <td>Guardian invitation codes &amp; connection links</td>
+    </tr>
+    <tr>
+      <td><strong>family_shares</strong></td>
+      <td>link_id, match_id, shared</td>
+      <td>Selective match sharing toggles per guardian</td>
+    </tr>
+    <tr>
+      <td><strong>family_feedback</strong></td>
+      <td>link_id, match_id, stance, note</td>
+      <td>Guardian feedback (comfortable, questions, concerns)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>8. Matching &amp; Compatibility Engine</h2>
+<p>The compatibility score is dynamically computed server-side using a weighted formula:</p>
+<p><strong>Score Formula:</strong> <code>Score = 50% (Values Quiz Fit) + 30% (Demographic Preference Fit) + 20% (Bio &amp; Profile Completion)</code></p>
+<ul>
+  <li><strong>Values Quiz Fit (50%):</strong> Evaluates exact and adjacent agreement across 10 core questions (family expectations, lifestyle, financial views, career priorities).</li>
+  <li><strong>Preference Fit (30%):</strong> Evaluates age range alignment, location preference, and minimum education level.</li>
+  <li><strong>Deal-Breakers Exclusion:</strong> Profiles failing any of the target user's 3 non-negotiable deal-breakers are filtered out before scoring.</li>
+</ul>
+
+<h2>9. Real-Time P2P Video Call Architecture</h2>
+<p>The video call feature uses WebRTC for real-time, low-latency audio/video streaming with Supabase Realtime channel signaling:</p>
+<ul>
+  <li><strong>Signaling Flow:</strong> Device A broadcasts 'hello' ➔ Device B replies ➔ Offerer creates WebRTC Offer &amp; SDP ➔ Answerer sets Remote SDP &amp; creates Answer ➔ Direct P2P Media Stream established.</li>
+  <li><strong>STUN / TURNS Fallback:</strong> Includes <code>turns:openrelay.metered.ca:443?transport=tcp</code> (TLS over TCP Port 443 HTTPS port) to bypass strict university Wi-Fi firewalls, AP isolation, and mobile carrier NATs.</li>
+  <li><strong>Resiliency:</strong> Auto-retrying handshake pings and local ICE candidate caching prevent call dropouts.</li>
+</ul>
+
+<h2>10. Family Link &amp; Guardian Access Flow</h2>
+<ol>
+  <li>User generates an 8-character invite code (e.g. <code>A3K9-X7M2</code>).</li>
+  <li>Guardian opens app under "As guardian", enters code, and connects.</li>
+  <li>User toggles <strong>"Share match with Mother / Father"</strong> ON for a specific match.</li>
+  <li>Guardian views the <strong>Guardian Match Card</strong> (First name, age, city, education, profession, bio, fit score, journey stage).</li>
+  <li>Guardian submits private feedback (<em>Comfortable</em>, <em>Have questions</em>, <em>Have concerns</em>) + private note to the user.</li>
+</ol>
+
+## 11. Privacy, Safety &amp; Conclusion
+<p><strong>Nooré</strong> guarantees strict user privacy:</p>
+<ul>
+  <li>Photos remain blurred until mutual interest is established.</li>
+  <li>Guardians NEVER see photos, private text messages, or guided Q&amp;A answers.</li>
+  <li>Safety options (Report User, Block User) are available on every profile card.</li>
+</ul>
+
+</body>
+</html>

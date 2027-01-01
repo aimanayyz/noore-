@@ -1,0 +1,186 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Nooré - Video Call, Animations & Learnings Guide</title>
+<style>
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    color: #2D2D2D;
+    line-height: 1.6;
+    margin: 40px;
+  }
+  h1 {
+    color: #722F37;
+    font-size: 26pt;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 8px;
+    margin-top: 0;
+  }
+  h2 {
+    color: #722F37;
+    font-size: 18pt;
+    border-bottom: 1px solid #E0E0E0;
+    padding-bottom: 4px;
+    margin-top: 24px;
+  }
+  h3 {
+    color: #555555;
+    font-size: 13pt;
+    margin-top: 16px;
+  }
+  .subtitle {
+    font-size: 14pt;
+    color: #D4AF37;
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .slogan {
+    font-size: 11pt;
+    letter-spacing: 2px;
+    color: #722F37;
+    font-weight: bold;
+    margin-bottom: 30px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+  }
+  th {
+    background-color: #722F37;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 10px;
+    font-size: 11pt;
+  }
+  td {
+    border: 1px solid #DDDDDD;
+    padding: 8px 10px;
+    font-size: 10.5pt;
+  }
+  tr:nth-child(even) {
+    background-color: #F9F6F0;
+  }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background-color: #F4F4F4;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 10pt;
+  }
+  pre {
+    padding: 12px;
+    overflow-x: auto;
+    border-left: 4px solid #722F37;
+  }
+  .badge {
+    background-color: #FDF6E2;
+    border: 1px solid #D4AF37;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+  ul, ol {
+    margin-left: 20px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+  .highlight {
+    color: #722F37;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Nooré - Video Call, Animations &amp; Technical Learnings Guide</h1>
+<div class="subtitle">Find the light that feels like home. A more meaningful way to meet.</div>
+<div class="slogan">MODERN MATCHMAKING • MEANINGFUL CONNECTION</div>
+
+<div class="badge">
+  <strong>Technical Feature Reference:</strong> Deep-dive explanation of WebRTC P2P Video Call Architecture, Custom Animations, UI Motion System, and Key Technical Concepts implemented in <strong>Nooré</strong>.
+</div>
+
+<h2>1. Video Call Feature Architecture (WebRTC &amp; Supabase)</h2>
+
+<h3>1.1 Technology Foundation</h3>
+<ul>
+  <li><span class="highlight">WebRTC (flutter_webrtc package):</span> WebRTC (Web Real-Time Communication) is an open-source framework enabling direct <strong>Peer-to-Peer (P2P)</strong> encrypted audio and video streaming between mobile devices with sub-second latency. No intermediate media server processes video frames; traffic flows directly between device A and device B.</li>
+  <li><span class="highlight">Supabase Realtime Signaling:</span> To establish a P2P connection, devices must exchange connection metadata (SDP Offer/Answer and ICE candidates). We use Supabase Realtime WebSocket Channels (<code>call_CALL_ID</code>) as our signaling pipeline.</li>
+</ul>
+
+<h3>1.2 End-to-End Execution Flow</h3>
+<ol>
+  <li><strong>Slot Scheduling (call_schedule_screen.dart):</strong> Proposer selects up to 3 preferred 20-minute timeslots. Receiver accepts 1 slot with a single tap, creating a confirmed <code>calls</code> record.</li>
+  <li><strong>Camera &amp; Audio Initialization (call_room_screen.dart):</strong> Device requests camera/mic hardware access via <code>navigator.mediaDevices.getUserMedia()</code> and binds the local stream to a floating preview renderer.</li>
+  <li><strong>Signaling Handshake:</strong>
+    <ul>
+      <li><strong>Hello Broadcast:</strong> Joining device emits a <code>hello</code> message over WebSockets.</li>
+      <li><strong>SDP Negotiation:</strong> Offerer creates WebRTC Offer (SDP), and answerer replies with Answer (SDP).</li>
+      <li><strong>ICE Candidate Exchange:</strong> Network candidate addresses are transmitted and added to the peer connection.</li>
+    </ul>
+  </li>
+  <li><strong>Firewall &amp; University Wi-Fi Bypass (call_config.dart):</strong>
+    <ul>
+      <li>Google STUN servers (<code>stun.l.google.com:19302</code>) resolve public IP mappings.</li>
+      <li>To bypass strict campus Wi-Fi, corporate firewalls, and AP isolation (which block UDP media ports), we implemented <strong>TURNS Relay over TCP Port 443 (HTTPS Port)</strong> (<code>turns:openrelay.metered.ca:443?transport=tcp</code>). Because port 443 is used for standard web browsing, firewalls permit the relay traffic seamlessly.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>2. Animations &amp; Motion Design System</h2>
+
+<p>The application achieves a luxurious, fluid 60fps user experience using Flutter's native animation controllers and custom canvas painters:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Component / File</th>
+      <th>Animation Mechanism</th>
+      <th>Purpose &amp; Visual Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Reveal Wrapper</strong><br><code>lib/widgets/motion.dart</code></td>
+      <td><code>AnimationController</code> + <code>Transform.translate</code> + <code>Opacity</code></td>
+      <td>Staggered entrance effect where UI elements slide up and fade in smoothly upon opening screens.</td>
+    </tr>
+    <tr>
+      <td><strong>Gold Shimmer Loader</strong><br><code>lib/widgets/shimmer.dart</code></td>
+      <td>Linear Gradient Sweep Animation</td>
+      <td>Sweeping metallic gold shimmer effect across titles and loading skeleton cards.</td>
+    </tr>
+    <tr>
+      <td><strong>Golden Rings Emblem</strong><br><code>lib/widgets/rings_emblem.dart</code></td>
+      <td><code>CustomPainter</code> &amp; Canvas Vector API</td>
+      <td>Programmatically renders Nooré's signature 3-Interlocking Golden Rings emblem.</td>
+    </tr>
+    <tr>
+      <td><strong>Ambient Background</strong><br><code>lib/widgets/ambient_background.dart</code></td>
+      <td>Stacked Dual <code>RadialGradient</code> Mesh</td>
+      <td>Creates a subtle, glowing radial background hue of deep burgundy and warm gold.</td>
+    </tr>
+    <tr>
+      <td><strong>Interactive UI Motion</strong></td>
+      <td><code>AnimatedSwitcher</code> &amp; <code>AnimatedContainer</code></td>
+      <td>Smooth text carousel transitions and animated tab segment indicators.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Key Technical Concepts &amp; Learnings</h2>
+
+<ul>
+  <li><span class="highlight">1. Production WebRTC Implementation:</span> Mastered P2P video stream setup, local/remote video renderers, camera switching, microphone muting, speakerphone control, and call lifecycle timer management.</li>
+  <li><span class="highlight">2. WebSocket Signaling Resiliency:</span> Designed an auto-retrying signaling mechanism that handles out-of-order SDP packet arrival and candidate caching.</li>
+  <li><span class="highlight">3. NAT Traversal &amp; TURNS Relay:</span> Gained hands-on expertise in configuring STUN/TURNS protocols over TCP Port 443 to bypass university Wi-Fi AP isolation and corporate firewall restrictions.</li>
+  <li><span class="highlight">4. Values-First Matching Algorithm:</span> Implemented server-side compatibility scoring combining a 10-question values quiz (50%), demographic fit (30%), bio depth (20%), and 3 non-negotiable deal-breakers.</li>
+  <li><span class="highlight">5. Controlled Family Link Architecture:</span> Built 8-character invite code generation/redemption, granular match sharing toggles (<code>Switch</code>), and private guardian feedback loops.</li>
+  <li><span class="highlight">6. 5-Stage Guided Journey Pattern:</span> Replaced open swiping with a 5-stage mutual readiness progression engine (<em>Intro ➔ Q&amp;A ➔ Video ➔ Family ➔ Decision</em>).</li>
+</ul>
+
+</body>
+</html>
